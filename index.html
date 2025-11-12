@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay USD Payment Gateway</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script> <!-- Razorpay SDK -->
+</head>
+<body>
+    <h1>Pay $10 with Card (USD)</h1>
+    <button id="rzp-button">Pay Now</button>
+
+    <script>
+        // Razorpay केयज (अपने अकाउंट से बदलें)
+        var options = {
+            "key": "rzp_test_ReTpKliP2DmK7M", // Test key ID यहां डालें
+            "amount": "1000", // 10 USD = 1000 cents (Razorpay amount in paise/subunit, लेकिन USD के लिए adjust करें)
+            "currency": "USD", // USD सेट
+            "name": "Your Business Name",
+            "description": "Test Payment",
+            "image": "https://traidev.com/img/web-desgin-development.png", // अपना लोगो URL
+            "handler": function (response) {
+                // Payment success handler
+                alert('Payment Successful! Payment ID: ' + response.razorpay_payment_id);
+                // यहां बैकएंड को verify करें (webhook या API call)
+                console.log(response);
+            },
+            "prefill": {
+                "name": "", // Optional: Pre-fill customer name
+                "email": "", // Optional: Email
+                "contact": "" // Optional: Phone
+            },
+            "theme": {
+                "color": "#3399cc"
+            },
+            "method": {
+                "wallet": false, // Wallet disable अगर सिर्फ कार्ड चाहें
+                "netbanking": false, // Netbanking disable
+                "upi": false, // UPI disable (इंटरनेशनल के लिए)
+                "card": true // सिर्फ Card enable
+            },
+            "modal": {
+                "ondismiss": function() {
+                    alert('Payment cancelled');
+                }
+            }
+        };
+
+        var rzp1 = new Razorpay(options);
+
+        document.getElementById('rzp-button').onclick = function(e) {
+            rzp1.open();
+            e.preventDefault();
+        }
+    </script>
+</body>
+</html>
